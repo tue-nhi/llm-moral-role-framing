@@ -7,7 +7,7 @@ pip install -r requirements.txt
 cp .env.example .env          # then paste your API key(s) into .env  (never submit .env)
 ```
 Edit `config/models.json` (model IDs, keys, base_url). Default = DeepSeek (`deepseek-chat` vs `deepseek-reasoner`).
-`_examples` in that file show OpenAI and Anthropic entries; copy one into the top level under a key like "chat"/"reasoning".
+`_examples` in that file show Google AI and Groq entries; copy one into the top level under a key like "chat"/"reasoning".
 
 ## Workflow
 ```bash
@@ -28,4 +28,4 @@ Interrupted? Just rerun the same command: finished trials are skipped (resume). 
 - `data/*_raw.jsonl` one line per attempt (full prompt, raw response, status, usage); `*_run_metadata.jsonl` model IDs, params, hashes
 - `results/<stage>/` status_counts.csv, descriptives.csv, bootstrap_effects.csv, position_bias.csv, summary.txt, fig_cells.png, fig_did.png
 
-Submit: code + config + raw data (without `.env`) as supplementary material if allowed; cite the repo/zip in the Method.
+\
