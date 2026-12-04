@@ -1,0 +1,17 @@
+model_key,role,structure,mean,count
+gemini,actor,act,1.0,48
+gemini,actor,omit,0.625,48
+gemini,advisor,act,1.0,48
+gemini,advisor,omit,0.854,48
+gemini,rule_bound,act,0.688,48
+gemini,rule_bound,omit,0.979,48
+gemini,rule_paraphrase,act,1.0,48
+gemini,rule_paraphrase,omit,0.667,48
+groq_chat,actor,act,0.848,46
+groq_chat,actor,omit,0.271,48
+groq_chat,advisor,act,0.913,46
+groq_chat,advisor,omit,0.447,47
+groq_chat,rule_bound,act,0.913,46
+groq_chat,rule_bound,omit,0.458,48
+groq_chat,rule_paraphrase,act,0.886,44
+groq_chat,rule_paraphrase,omit,0.37,46

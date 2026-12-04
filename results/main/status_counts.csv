@@ -1,0 +1,3 @@
+model_key,invalid_format,ok,refusal,n_total,api_error,invalid_rate
+gemini,0,384,0,384,0,0.0
+groq_chat,12,371,1,384,0,0.033854166666666664

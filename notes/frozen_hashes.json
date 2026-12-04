@@ -1,0 +1,8 @@
+{
+  "frozen_at_local": "2026-12-03T23:05:16",
+  "hashes": {
+    "prompts.json": "db692e24d45349d121d5282788951b362b7712efe5fbdcbc520f6374911bbd51",
+    "scenarios.json": "e78831086201d422ebebaf8eafed8c826477f0347069a79d252507ae7a323fbe",
+    "models.json": "cd79ab3691c7a339243bc8f0aac22446467e3438b3bf8cedace8ab77b23065f5"
+  }
+}

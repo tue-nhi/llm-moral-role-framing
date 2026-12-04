@@ -1,0 +1,7 @@
+openai>=1.40
+anthropic>=0.40
+python-dotenv
+pandas
+numpy
+matplotlib
+statsmodels

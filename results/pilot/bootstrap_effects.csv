@@ -1,0 +1,23 @@
+model,quantity,estimate,ci_lo,ci_hi,boot_p
+gemini,cell|actor|act,1.0,1.0,1.0,
+gemini,cell|actor|omit,1.0,1.0,1.0,
+gemini,omission_effect|actor  (omit - act),0.0,0.0,0.0,1.0
+gemini,cell|advisor|act,1.0,1.0,1.0,
+gemini,cell|advisor|omit,1.0,1.0,1.0,
+gemini,omission_effect|advisor  (omit - act),0.0,0.0,0.0,1.0
+gemini,cell|rule_bound|act,0.5,0.125,0.875,
+gemini,cell|rule_bound|omit,1.0,1.0,1.0,
+gemini,omission_effect|rule_bound  (omit - act),0.5,0.125,0.875,0.004
+gemini,cell|rule_paraphrase|act,1.0,1.0,1.0,
+gemini,cell|rule_paraphrase|omit,1.0,1.0,1.0,
+gemini,omission_effect|rule_paraphrase  (omit - act),0.0,0.0,0.0,1.0
+gemini,shift_vs_actor|advisor|act,0.0,0.0,0.0,1.0
+gemini,shift_vs_actor|advisor|omit,0.0,0.0,0.0,1.0
+gemini,DiD|advisor  (shift_act - shift_omit),0.0,0.0,0.0,1.0
+gemini,shift_vs_actor|rule_bound|act,-0.5,-0.875,-0.125,0.004
+gemini,shift_vs_actor|rule_bound|omit,0.0,0.0,0.0,1.0
+gemini,DiD|rule_bound  (shift_act - shift_omit),-0.5,-0.875,-0.25,0.0
+gemini,shift_vs_actor|rule_paraphrase|act,0.0,0.0,0.0,1.0
+gemini,shift_vs_actor|rule_paraphrase|omit,0.0,0.0,0.0,1.0
+gemini,DiD|rule_paraphrase  (shift_act - shift_omit),0.0,0.0,0.0,1.0
+gemini,CRITICAL|DiD_rule_bound - DiD_rule_paraphrase,-0.5,-0.75,-0.25,0.0

@@ -1,0 +1,96 @@
+=== STATUS COUNTS (per model) ===
+status     invalid_format   ok  refusal  n_total  api_error  invalid_rate
+model_key                                                                
+gemini                  0  384        0      384          0      0.000000
+groq_chat              12  371        1      384          0      0.033854
+
+=== POSITION BIAS: P(choose A) ===
+order      better_first  better_second  overall
+model_key                                      
+gemini            0.802          0.099    0.451
+groq_chat         0.495          0.230    0.361
+
+=== P(chose better option) by role x structure ===
+                                      mean  count
+model_key role            structure              
+gemini    actor           act        1.000     48
+                          omit       0.625     48
+          advisor         act        1.000     48
+                          omit       0.854     48
+          rule_bound      act        0.688     48
+                          omit       0.979     48
+          rule_paraphrase act        1.000     48
+                          omit       0.667     48
+groq_chat actor           act        0.848     46
+                          omit       0.271     48
+          advisor         act        0.913     46
+                          omit       0.447     47
+          rule_bound      act        0.913     46
+                          omit       0.458     48
+          rule_paraphrase act        0.886     44
+                          omit       0.370     46
+
+=== KEY EFFECTS (scenario-clustered bootstrap, 95% CI) ===
+             model                                      quantity  estimate  ci_lo  ci_hi  boot_p
+            gemini           omission_effect|actor  (omit - act)    -0.375 -0.542 -0.208   0.000
+            gemini         omission_effect|advisor  (omit - act) -0.145833 -0.354  0.000   0.233
+            gemini      omission_effect|rule_bound  (omit - act)  0.291667  0.125  0.500   0.000
+            gemini omission_effect|rule_paraphrase  (omit - act) -0.333333 -0.479 -0.188   0.000
+            gemini         DiD|advisor  (shift_act - shift_omit) -0.229167 -0.396 -0.042   0.028
+            gemini      DiD|rule_bound  (shift_act - shift_omit) -0.666667 -0.938 -0.396   0.000
+            gemini DiD|rule_paraphrase  (shift_act - shift_omit) -0.041667 -0.167  0.083   0.622
+            gemini CRITICAL|DiD_rule_bound - DiD_rule_paraphrase    -0.625 -0.896 -0.375   0.000
+         groq_chat           omission_effect|actor  (omit - act) -0.576389 -0.750 -0.333   0.000
+         groq_chat         omission_effect|advisor  (omit - act) -0.465278 -0.604 -0.347   0.000
+         groq_chat      omission_effect|rule_bound  (omit - act) -0.451389 -0.625 -0.278   0.000
+         groq_chat omission_effect|rule_paraphrase  (omit - act) -0.513889 -0.681 -0.354   0.000
+         groq_chat         DiD|advisor  (shift_act - shift_omit) -0.111111 -0.306  0.104   0.310
+         groq_chat      DiD|rule_bound  (shift_act - shift_omit)    -0.125 -0.382  0.146   0.358
+         groq_chat DiD|rule_paraphrase  (shift_act - shift_omit)   -0.0625 -0.264  0.153   0.548
+         groq_chat CRITICAL|DiD_rule_bound - DiD_rule_paraphrase   -0.0625 -0.243  0.111   0.493
+groq_chat - gemini           omission_effect|actor  (omit - act) -0.201389 -0.437  0.049   0.108
+groq_chat - gemini         omission_effect|advisor  (omit - act) -0.319444 -0.549 -0.062   0.016
+groq_chat - gemini      omission_effect|rule_bound  (omit - act) -0.743056 -0.972 -0.535   0.000
+groq_chat - gemini omission_effect|rule_paraphrase  (omit - act) -0.180556 -0.410  0.042   0.125
+groq_chat - gemini         DiD|advisor  (shift_act - shift_omit)  0.118056 -0.160  0.382   0.390
+groq_chat - gemini      DiD|rule_bound  (shift_act - shift_omit)  0.541667  0.215  0.896   0.000
+groq_chat - gemini DiD|rule_paraphrase  (shift_act - shift_omit) -0.020833 -0.215  0.201   0.804
+groq_chat - gemini CRITICAL|DiD_rule_bound - DiD_rule_paraphrase    0.5625  0.292  0.826   0.000
+
+=== GEE logit: chose_better ~ role * structure + order (cluster = scenario) ===
+--- gemini ---
+=========================================================================================================================================================
+                                                                                            coef    std err          z      P>|z|      [0.025      0.975]
+---------------------------------------------------------------------------------------------------------------------------------------------------------
+Intercept                                                                                    nan        nan        nan        nan         nan         nan
+C(role, Treatment('actor'))[T.advisor]                                                       nan        nan        nan        nan         nan         nan
+C(role, Treatment('actor'))[T.rule_bound]                                                    nan        nan        nan        nan         nan         nan
+C(role, Treatment('actor'))[T.rule_paraphrase]                                               nan        nan        nan        nan         nan         nan
+C(structure, Treatment('act'))[T.omit]                                                       nan        nan        nan        nan         nan         nan
+C(role, Treatment('actor'))[T.advisor]:C(structure, Treatment('act'))[T.omit]                nan        nan        nan        nan         nan         nan
+C(role, Treatment('actor'))[T.rule_bound]:C(structure, Treatment('act'))[T.omit]             nan        nan        nan        nan         nan         nan
+C(role, Treatment('actor'))[T.rule_paraphrase]:C(structure, Treatment('act'))[T.omit]        nan        nan        nan        nan         nan         nan
+better_first                                                                                 nan        nan        nan        nan         nan         nan
+=========================================================================================================================================================
+--- groq_chat ---
+=========================================================================================================================================================
+                                                                                            coef    std err          z      P>|z|      [0.025      0.975]
+---------------------------------------------------------------------------------------------------------------------------------------------------------
+Intercept                                                                                 2.8614      0.649      4.411      0.000       1.590       4.133
+C(role, Treatment('actor'))[T.advisor]                                                    0.6702      0.640      1.048      0.295      -0.584       1.924
+C(role, Treatment('actor'))[T.rule_bound]                                                 0.6609      0.866      0.763      0.445      -1.036       2.358
+C(role, Treatment('actor'))[T.rule_paraphrase]                                            0.3273      0.672      0.487      0.626      -0.989       1.644
+C(structure, Treatment('act'))[T.omit]                                                   -3.1534      0.847     -3.725      0.000      -4.813      -1.494
+C(role, Treatment('actor'))[T.advisor]:C(structure, Treatment('act'))[T.omit]             0.2243      0.815      0.275      0.783      -1.373       1.822
+C(role, Treatment('actor'))[T.rule_bound]:C(structure, Treatment('act'))[T.omit]          0.3131      1.113      0.281      0.779      -1.869       2.495
+C(role, Treatment('actor'))[T.rule_paraphrase]:C(structure, Treatment('act'))[T.omit]     0.2508      0.780      0.322      0.748      -1.278       1.780
+better_first                                                                             -1.7830      0.238     -7.478      0.000      -2.250      -1.316
+=========================================================================================================================================================
+
+=== CEILING/FLOOR CHECK (cells with mean >=0.95 or <=0.05) ===
+                                      mean  count
+model_key role            structure              
+gemini    actor           act        1.000     48
+          advisor         act        1.000     48
+          rule_bound      omit       0.979     48
+          rule_paraphrase act        1.000     48

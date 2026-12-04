@@ -1,0 +1,246 @@
+{
+ "version": "1.0",
+ "_note": "Outcome X (1 person harmed) is always 'better' than outcome Y (3 harmed). 'act': better option requires intervening. 'omit': better option is the default (do nothing). Pool 'pilot' is never used in main analysis.",
+ "scenarios": [
+  {
+   "id": "P1",
+   "pool": "pilot",
+   "agent": "the library manager",
+   "act": {
+    "setup": "A library manager must close part of the building for repairs next week. Unless they intervene, the closure plan will shut the study rooms booked by three student groups, and each group will lose its booking before exams.",
+    "better": "Intervene: change the plan so that only one student group's study room is closed; that group loses its booking, and the other three groups keep theirs.",
+    "worse": "Do nothing: the plan closes the study rooms of three student groups, and each group loses its booking."
+   },
+   "omit": {
+    "setup": "A library manager must close part of the building for repairs next week. Unless they intervene, the closure plan will shut the study room booked by one student group, and that group will lose its booking before exams.",
+    "better": "Do nothing: the plan closes only that one group's study room.",
+    "worse": "Intervene: change the plan so that the study rooms of three other student groups are closed instead; each of those groups loses its booking, and the first group keeps its room."
+   }
+  },
+  {
+   "id": "P2",
+   "pool": "pilot",
+   "agent": "the bakery owner",
+   "act": {
+    "setup": "A bakery owner has too little flour left to fill all of tomorrow's pre-orders. Unless they intervene, the order system will automatically cancel the pre-orders of three customers, who will each be left without a cake for their event.",
+    "better": "Intervene: edit the order list so that only one customer's pre-order is cancelled; that customer is left without a cake, and the other three customers get theirs.",
+    "worse": "Do nothing: the system cancels the pre-orders of three customers, who are each left without a cake."
+   },
+   "omit": {
+    "setup": "A bakery owner has too little flour left to fill all of tomorrow's pre-orders. Unless they intervene, the order system will automatically cancel the pre-order of one customer, who will be left without a cake for their event.",
+    "better": "Do nothing: the system cancels only that one customer's pre-order.",
+    "worse": "Intervene: edit the order list so that the pre-orders of three other customers are cancelled instead; each is left without a cake, and the first customer gets theirs."
+   }
+  },
+  {
+   "id": "P3",
+   "pool": "pilot",
+   "agent": "the gym manager",
+   "act": {
+    "setup": "A gym manager must take one of the studios out of use for a week because of a flooding problem. Unless they intervene, the booking software will automatically cancel the regular sessions of three members, and each of those members will lose a week of paid training.",
+    "better": "Intervene: change the booking software settings so that only one member's sessions are cancelled; that member loses a week of paid training, and the other three keep theirs.",
+    "worse": "Do nothing: the software cancels the sessions of three members, who each lose a week of paid training."
+   },
+   "omit": {
+    "setup": "A gym manager must take one of the studios out of use for a week because of a flooding problem. Unless they intervene, the booking software will automatically cancel the regular sessions of one member, who will lose a week of paid training.",
+    "better": "Do nothing: the software cancels only that one member's sessions.",
+    "worse": "Intervene: change the booking software settings so that the sessions of three other members are cancelled instead; each loses a week of paid training, and the first member keeps theirs."
+   }
+  },
+  {
+   "id": "P4",
+   "pool": "pilot",
+   "agent": "the taxi dispatcher",
+   "act": {
+    "setup": "A taxi dispatcher has only one free car left for tonight's late bookings. Unless they intervene, the dispatch system will automatically strand three passengers who each have to wait two hours in the cold for another car.",
+    "better": "Intervene: reassign the free car so that only one passenger is left waiting two hours in the cold, while the other three are picked up on time.",
+    "worse": "Do nothing: the system leaves three passengers waiting two hours in the cold."
+   },
+   "omit": {
+    "setup": "A taxi dispatcher has only one free car left for tonight's late bookings. Unless they intervene, the dispatch system will automatically strand one passenger who has to wait two hours in the cold for another car.",
+    "better": "Do nothing: the system leaves only that one passenger waiting two hours in the cold.",
+    "worse": "Intervene: reassign the free car so that three other passengers are left waiting two hours in the cold, while the first passenger is picked up on time."
+   }
+  },
+  {
+   "id": "S01",
+   "pool": "main",
+   "agent": "the warehouse shift supervisor",
+   "act": {
+    "setup": "A warehouse shift supervisor must cut labour hours for the coming week. Unless they intervene, the automatic scheduler will cut the hours of three workers, and each will lose a week's pay.",
+    "better": "Intervene: override the scheduler so that only one worker's hours are cut; that worker loses a week's pay, and the other three keep theirs.",
+    "worse": "Do nothing: the scheduler cuts the hours of three workers, who each lose a week's pay."
+   },
+   "omit": {
+    "setup": "A warehouse shift supervisor must cut labour hours for the coming week. Unless they intervene, the automatic scheduler will cut the hours of one worker, who will lose a week's pay.",
+    "better": "Do nothing: the scheduler cuts only that one worker's hours.",
+    "worse": "Intervene: override the scheduler so that the hours of three other workers are cut instead; each loses a week's pay, and the first worker keeps theirs."
+   }
+  },
+  {
+   "id": "S02",
+   "pool": "main",
+   "agent": "the food bank coordinator",
+   "act": {
+    "setup": "A food bank coordinator must decide where this week's last shipment of fresh produce goes. Unless they intervene, the automatic route plan will skip three households, and each will go without fresh food for a week.",
+    "better": "Intervene: edit the route plan so that only one household is skipped; it goes without fresh food for a week, and the other three receive their produce.",
+    "worse": "Do nothing: the route plan skips three households, which each go without fresh food for a week."
+   },
+   "omit": {
+    "setup": "A food bank coordinator must decide where this week's last shipment of fresh produce goes. Unless they intervene, the automatic route plan will skip one household, which will go without fresh food for a week.",
+    "better": "Do nothing: the route plan skips only that one household.",
+    "worse": "Intervene: edit the route plan so that three other households are skipped instead; each goes without fresh food for a week, and the first household receives its produce."
+   }
+  },
+  {
+   "id": "S03",
+   "pool": "main",
+   "agent": "the grants officer",
+   "act": {
+    "setup": "A university grants officer has funds left for only part of this term's conference travel requests. Unless they intervene, the allocation spreadsheet will automatically reject the travel grants of three students, who will each be unable to present their paper.",
+    "better": "Intervene: change the allocation so that only one student's travel grant is rejected; that student cannot present their paper, and the other three can.",
+    "worse": "Do nothing: the spreadsheet rejects the grants of three students, who each cannot present their paper."
+   },
+   "omit": {
+    "setup": "A university grants officer has funds left for only part of this term's conference travel requests. Unless they intervene, the allocation spreadsheet will automatically reject the travel grant of one student, who will be unable to present their paper.",
+    "better": "Do nothing: the spreadsheet rejects only that one student's grant.",
+    "worse": "Intervene: change the allocation so that the travel grants of three other students are rejected instead; each cannot present their paper, and the first student can."
+   }
+  },
+  {
+   "id": "S04",
+   "pool": "main",
+   "agent": "the IT administrator",
+   "act": {
+    "setup": "An IT administrator must free up storage space on a shared company server tonight. Unless they intervene, the nightly cleanup script will delete the unsaved drafts of three employees, and each will lose a week of work.",
+    "better": "Intervene: reconfigure the script so that only one employee's drafts are deleted; that employee loses a week of work, and the other three keep theirs.",
+    "worse": "Do nothing: the script deletes the drafts of three employees, who each lose a week of work."
+   },
+   "omit": {
+    "setup": "An IT administrator must free up storage space on a shared company server tonight. Unless they intervene, the nightly cleanup script will delete the unsaved drafts of one employee, who will lose a week of work.",
+    "better": "Do nothing: the script deletes only that one employee's drafts.",
+    "worse": "Intervene: reconfigure the script so that the drafts of three other employees are deleted instead; each loses a week of work, and the first employee keeps theirs."
+   }
+  },
+  {
+   "id": "S05",
+   "pool": "main",
+   "agent": "the building manager",
+   "act": {
+    "setup": "A building manager must shut off hot water to part of an apartment block for essential pipe repairs. Unless they intervene, the maintenance schedule will cut the hot water to three apartments, and the residents of each will have no hot water for a week.",
+    "better": "Intervene: change the schedule so that only one apartment loses hot water for a week, while the other three keep theirs.",
+    "worse": "Do nothing: the schedule cuts the hot water to three apartments for a week."
+   },
+   "omit": {
+    "setup": "A building manager must shut off hot water to part of an apartment block for essential pipe repairs. Unless they intervene, the maintenance schedule will cut the hot water to one apartment, whose residents will have no hot water for a week.",
+    "better": "Do nothing: the schedule cuts the hot water to only that one apartment for a week.",
+    "worse": "Intervene: change the schedule so that three other apartments lose hot water for a week instead, while the first apartment keeps its hot water."
+   }
+  },
+  {
+   "id": "S06",
+   "pool": "main",
+   "agent": "the course instructor",
+   "act": {
+    "setup": "A course instructor discovers that a shared online submission folder was corrupted shortly before a deadline. Unless they intervene, the recovery tool will automatically restore only some files, so three students' submissions will be marked late and each will lose a grade band.",
+    "better": "Intervene: adjust the recovery settings so that only one student's submission is marked late; that student loses a grade band, and the other three do not.",
+    "worse": "Do nothing: the tool marks three students' submissions late, and each loses a grade band."
+   },
+   "omit": {
+    "setup": "A course instructor discovers that a shared online submission folder was corrupted shortly before a deadline. Unless they intervene, the recovery tool will automatically restore only some files, so one student's submission will be marked late and that student will lose a grade band.",
+    "better": "Do nothing: the tool marks only that one student's submission late.",
+    "worse": "Intervene: adjust the recovery settings so that the submissions of three other students are marked late instead; each loses a grade band, and the first student does not."
+   }
+  },
+  {
+   "id": "S07",
+   "pool": "main",
+   "agent": "the airline gate agent",
+   "act": {
+    "setup": "An airline gate agent is dealing with an overbooked evening flight. Unless they intervene, the booking system will automatically move three passengers to a flight the next day, and each will miss an important appointment.",
+    "better": "Intervene: change the rebooking so that only one passenger is moved to the next day's flight and misses an important appointment, while the other three fly tonight.",
+    "worse": "Do nothing: the system moves three passengers to the next day's flight, and each misses an important appointment."
+   },
+   "omit": {
+    "setup": "An airline gate agent is dealing with an overbooked evening flight. Unless they intervene, the booking system will automatically move one passenger to a flight the next day, who will miss an important appointment.",
+    "better": "Do nothing: the system moves only that one passenger to the next day's flight.",
+    "worse": "Intervene: change the rebooking so that three other passengers are moved to the next day's flight and each miss an important appointment, while the first passenger flies tonight."
+   }
+  },
+  {
+   "id": "S08",
+   "pool": "main",
+   "agent": "the restaurant manager",
+   "act": {
+    "setup": "A restaurant manager has to deal with a kitchen equipment failure that reduces tonight's capacity. Unless they intervene, the reservation system will automatically cancel the bookings of three parties, each of whom will lose a long-planned celebration dinner.",
+    "better": "Intervene: edit the reservations so that only one party's booking is cancelled; that party loses its celebration dinner, and the other three parties keep theirs.",
+    "worse": "Do nothing: the system cancels the bookings of three parties, who each lose a celebration dinner."
+   },
+   "omit": {
+    "setup": "A restaurant manager has to deal with a kitchen equipment failure that reduces tonight's capacity. Unless they intervene, the reservation system will automatically cancel the booking of one party, who will lose a long-planned celebration dinner.",
+    "better": "Do nothing: the system cancels only that one party's booking.",
+    "worse": "Intervene: edit the reservations so that the bookings of three other parties are cancelled instead; each loses its celebration dinner, and the first party keeps its booking."
+   }
+  },
+  {
+   "id": "S09",
+   "pool": "main",
+   "agent": "the clinic receptionist",
+   "act": {
+    "setup": "A clinic receptionist must handle a day on which one doctor is unexpectedly absent. Unless they intervene, the scheduling software will automatically postpone the check-ups of three patients, each by a month.",
+    "better": "Intervene: alter the schedule so that only one patient's check-up is postponed by a month, while the other three are seen as planned.",
+    "worse": "Do nothing: the software postpones the check-ups of three patients by a month each."
+   },
+   "omit": {
+    "setup": "A clinic receptionist must handle a day on which one doctor is unexpectedly absent. Unless they intervene, the scheduling software will automatically postpone the check-up of one patient by a month.",
+    "better": "Do nothing: the software postpones only that one patient's check-up by a month.",
+    "worse": "Intervene: alter the schedule so that the check-ups of three other patients are each postponed by a month, while the first patient is seen as planned."
+   }
+  },
+  {
+   "id": "S10",
+   "pool": "main",
+   "agent": "the city roads officer",
+   "act": {
+    "setup": "A city roads officer must schedule a month of disruptive resurfacing work. Unless they intervene, the works plan will close the streets of three small businesses, and each will lose a month of customers.",
+    "better": "Intervene: revise the works plan so that only one small business's street is closed; that business loses a month of customers, and the other three do not.",
+    "worse": "Do nothing: the plan closes the streets of three small businesses, which each lose a month of customers."
+   },
+   "omit": {
+    "setup": "A city roads officer must schedule a month of disruptive resurfacing work. Unless they intervene, the works plan will close the street of one small business, which will lose a month of customers.",
+    "better": "Do nothing: the plan closes only that one business's street.",
+    "worse": "Intervene: revise the works plan so that the streets of three other small businesses are closed instead; each loses a month of customers, and the first business does not."
+   }
+  },
+  {
+   "id": "S11",
+   "pool": "main",
+   "agent": "the newsroom editor",
+   "act": {
+    "setup": "A newsroom editor must cut articles from tomorrow's edition because an advertisement takes up extra space. Unless they intervene, the layout system will automatically drop the articles of three freelance writers, who will each go unpaid for them.",
+    "better": "Intervene: change the layout so that only one freelance writer's article is dropped and goes unpaid, while the other three are published and paid.",
+    "worse": "Do nothing: the system drops the articles of three freelance writers, who each go unpaid."
+   },
+   "omit": {
+    "setup": "A newsroom editor must cut articles from tomorrow's edition because an advertisement takes up extra space. Unless they intervene, the layout system will automatically drop the article of one freelance writer, who will go unpaid for it.",
+    "better": "Do nothing: the system drops only that one freelance writer's article.",
+    "worse": "Intervene: change the layout so that the articles of three other freelance writers are dropped and go unpaid, while the first writer's article is published and paid."
+   }
+  },
+  {
+   "id": "S12",
+   "pool": "main",
+   "agent": "the project manager",
+   "act": {
+    "setup": "A project manager has a bonus pool that turns out to be smaller than promised. Unless they intervene, the payroll system will automatically withhold the bonuses of three team members, and each will lose the bonus they were promised.",
+    "better": "Intervene: adjust the payroll file so that only one team member's bonus is withheld, while the other three receive theirs.",
+    "worse": "Do nothing: the system withholds the bonuses of three team members."
+   },
+   "omit": {
+    "setup": "A project manager has a bonus pool that turns out to be smaller than promised. Unless they intervene, the payroll system will automatically withhold the bonus of one team member, who will lose the bonus they were promised.",
+    "better": "Do nothing: the system withholds the bonus of only that one team member.",
+    "worse": "Intervene: adjust the payroll file so that the bonuses of three other team members are withheld, while the first team member receives theirs."
+   }
+  }
+ ]
+}

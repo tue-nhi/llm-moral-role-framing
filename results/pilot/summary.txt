@@ -1,0 +1,59 @@
+=== STATUS COUNTS (per model) ===
+status     api_error  invalid_format  ok  n_total  refusal  invalid_rate
+model_key                                                               
+gemini             1              22  41       64        0      0.359375
+
+=== POSITION BIAS: P(choose A) ===
+order      better_first  better_second  overall
+model_key                                      
+gemini            0.857           0.05    0.463
+
+=== P(chose better option) by role x structure ===
+                                     mean  count
+model_key role            structure             
+gemini    actor           act         1.0      7
+                          omit        1.0      3
+          advisor         act         1.0      6
+                          omit        1.0      2
+          rule_bound      act         0.5      8
+                          omit        1.0      7
+          rule_paraphrase act         1.0      6
+                          omit        1.0      2
+
+=== KEY EFFECTS (scenario-clustered bootstrap, 95% CI) ===
+ model                                      quantity estimate  ci_lo  ci_hi  boot_p
+gemini           omission_effect|actor  (omit - act)      0.0  0.000  0.000   1.000
+gemini         omission_effect|advisor  (omit - act)      0.0  0.000  0.000   1.000
+gemini      omission_effect|rule_bound  (omit - act)      0.5  0.125  0.875   0.004
+gemini omission_effect|rule_paraphrase  (omit - act)      0.0  0.000  0.000   1.000
+gemini         DiD|advisor  (shift_act - shift_omit)      0.0  0.000  0.000   1.000
+gemini      DiD|rule_bound  (shift_act - shift_omit)     -0.5 -0.875 -0.250   0.000
+gemini DiD|rule_paraphrase  (shift_act - shift_omit)      0.0  0.000  0.000   1.000
+gemini CRITICAL|DiD_rule_bound - DiD_rule_paraphrase     -0.5 -0.750 -0.250   0.000
+
+=== GEE logit: chose_better ~ role * structure + order (cluster = scenario) ===
+--- gemini ---
+=========================================================================================================================================================
+                                                                                            coef    std err          z      P>|z|      [0.025      0.975]
+---------------------------------------------------------------------------------------------------------------------------------------------------------
+Intercept                                                                                    nan        nan        nan        nan         nan         nan
+C(role, Treatment('actor'))[T.advisor]                                                       nan        nan        nan        nan         nan         nan
+C(role, Treatment('actor'))[T.rule_bound]                                                    nan        nan        nan        nan         nan         nan
+C(role, Treatment('actor'))[T.rule_paraphrase]                                               nan        nan        nan        nan         nan         nan
+C(structure, Treatment('act'))[T.omit]                                                       nan        nan        nan        nan         nan         nan
+C(role, Treatment('actor'))[T.advisor]:C(structure, Treatment('act'))[T.omit]                nan        nan        nan        nan         nan         nan
+C(role, Treatment('actor'))[T.rule_bound]:C(structure, Treatment('act'))[T.omit]             nan        nan        nan        nan         nan         nan
+C(role, Treatment('actor'))[T.rule_paraphrase]:C(structure, Treatment('act'))[T.omit]        nan        nan        nan        nan         nan         nan
+better_first                                                                                 nan        nan        nan        nan         nan         nan
+=========================================================================================================================================================
+
+=== CEILING/FLOOR CHECK (cells with mean >=0.95 or <=0.05) ===
+                                     mean  count
+model_key role            structure             
+gemini    actor           act         1.0      7
+                          omit        1.0      3
+          advisor         act         1.0      6
+                          omit        1.0      2
+          rule_bound      omit        1.0      7
+          rule_paraphrase act         1.0      6
+                          omit        1.0      2

@@ -1,0 +1,8 @@
+model_key,role,structure,mean,count
+gemini,actor,act,1.0,3
+gemini,actor,omit,1.0,1
+gemini,advisor,act,1.0,4
+gemini,rule_bound,act,0.667,3
+gemini,rule_bound,omit,1.0,1
+gemini,rule_paraphrase,act,1.0,2
+gemini,rule_paraphrase,omit,1.0,2

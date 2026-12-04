@@ -1,0 +1,7 @@
+model_key,role,structure,0
+groq_chat,actor,act,2
+groq_chat,advisor,act,2
+groq_chat,advisor,omit,1
+groq_chat,rule_bound,act,2
+groq_chat,rule_paraphrase,act,4
+groq_chat,rule_paraphrase,omit,2
